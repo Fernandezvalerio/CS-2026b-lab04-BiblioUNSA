@@ -58,6 +58,35 @@ La verificación funcional está en verde. Para cerrar las compuertas se debe re
 - Asistencia: ChatGPT para la propuesta; nombre del asistente que realizó la revisión pendiente de identificar.
 - Evidencia: `docs/lab12/compuertas/e3-t2-verde.json`.
 
-## T3 a T4
+## T3 — Refactorización y claridad
 
-Pendientes. Registrar prompts, respuestas, decisiones y resultados reales por tarea.
+**Prompt de revisión proporcionado:**
+
+> Lee AGENTS.md y los archivos spec.md, plan.md y tasks.md de specs/hu-12/. Revisa únicamente la tarea T3 y la refactorización propuesta en src/reservas/multas.py. Comprueba que la extracción de la función privada _es_dia_cobrable() mejora la legibilidad sin alterar el comportamiento establecido en T2. Verifica que no se dupliquen reglas de negocio, no se modifiquen las pruebas existentes y no se agreguen dependencias. Ejecuta las pruebas de aceptación y la suite completa. Ejecuta también las siete compuertas, utilizando la carpeta Scripts de Python en PATH si es necesario. Guarda la evidencia en docs/lab12/compuertas/e3-t3-refactor.json. Resume los resultados, las mejoras realizadas y los posibles problemas. No implementes todavía T4.
+
+**Propuesta de ChatGPT:** extraer el predicado de día cobrable a `_es_dia_cobrable` y documentar el contrato de `calcular_multa`, sin cambiar sus parámetros ni la lógica de cobro.
+
+**Resumen de la revisión comunicada:** se conservó la refactorización. La función privada concentra la exclusión de domingos y feriados; la función pública delega esa comprobación y mantiene la compatibilidad anterior, el calendario opcional y el rechazo de tarifas negativas. No se modificaron pruebas ni se añadieron dependencias. El asistente configuró la carpeta Scripts de Python en PATH y ejecutó las siete compuertas.
+
+| Indicador | Resultado comunicado |
+|---|---|
+| Pruebas HU-12 | 12/12 aprobadas |
+| Suite completa | 105/105 aprobadas |
+| Pruebas dirigidas en el verificador | 14 aprobadas |
+| Dependencias | Aprobada |
+| Cobertura de `reservas.multas` | 100 % |
+| Ruff | 0 hallazgos |
+| Bandit | Sin hallazgos |
+| Radon | Máximo A (CC=4) |
+| Secretos | 0 posibles |
+| Compuertas | 7/7 aprobadas |
+
+**Decisión del equipo (propuesta para ratificar): aceptada.** Se conserva la refactorización porque separa la comprobación de días cobrables del cálculo de la multa, sin duplicar la regla de negocio ni modificar los resultados. Las pruebas y compuertas comunicadas respaldan el cambio. No se introducen otras funcionalidades en esta tarea.
+
+- Evidencia: `docs/lab12/compuertas/e3-t3-refactor.json`.
+- Asistencia: ChatGPT para la propuesta; nombre del asistente en modo agente pendiente de identificar.
+- Nota: las siete compuertas de T3 sí fueron evaluadas. Esto no reemplaza ni modifica los resultados históricos de T1 y T2.
+
+## T4 — Verificación final y registro
+
+Pendiente de ejecución y registro por el equipo.

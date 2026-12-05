@@ -4,10 +4,10 @@ Una tarea a la vez. Revisar `AGENTS.md`, `spec.md` y `plan.md` antes de comenzar
 
 - [x] **T1 — Pruebas en rojo.** Crear `tests/test_hu12_multas.py` con los escenarios de la especificación, incluidos calendario de feriados, tarifa negativa, compatibilidad y devoluciones sin atraso. Ejecutar la suite y las compuertas. Los casos que requieren el parámetro `feriados` deben fallar mientras el código no lo admita; los casos ya soportados deben pasar. No modificar el módulo todavía. Guardar evidencia y hacer commit.
 - [x] **T2 — Implementación mínima en verde.** Ampliar `calcular_multa` con el calendario opcional y calcular los días cobrables mediante fechas reales, preservando la validación de tarifa y el comportamiento previo. No cambiar las pruebas de T1. Ejecutar la suite y las compuertas; deben pasar. Guardar evidencia y hacer commit.
-- [ ] **T3 — Refactorización y claridad.** Revisar si conviene extraer el predicado de día cobrable a una función privada y mejorar la documentación del contrato público sin alterar resultados. Mantener la regla de exclusión en un único lugar. Ejecutar la suite y las compuertas; deben mantenerse en verde. Registrar los cambios reales y hacer commit.
+- [x] **T3 — Refactorización y claridad.** Revisar si conviene extraer el predicado de día cobrable a una función privada y mejorar la documentación del contrato público sin alterar resultados. Mantener la regla de exclusión en un único lugar. Ejecutar la suite y las compuertas; deben mantenerse en verde. Registrar los cambios reales y hacer commit.
 - [ ] **T4 — Verificación final y registro.** Comprobar la correspondencia entre cada escenario y sus pruebas, conservar las salidas finales y completar `docs/lab12/sesion-ia.md` con los prompts, respuestas y decisiones reales. Revisar que los archivos cambiados sean los previstos y que las pruebas anteriores permanezcan intactas. Hacer commit de la evidencia y preparar el PR para E4.
 
-> Cierre de T2: aplicar esta actualización solo después de confirmar las siete compuertas y ratificar la decisión de la sesión. Los resultados reales se conservan en `docs/lab12/compuertas/e3-t2-verde.json`.
+> T2: la revisión comunicada confirmó la implementación funcional; el resultado histórico completo debe consultarse en `docs/lab12/compuertas/e3-t2-verde.json`. T3: se comunicaron 7/7 compuertas aprobadas y 105 pruebas de regresión aprobadas. T4 permanece pendiente. Ratificar las decisiones propuestas en la sesión de IA.
 
 ## Criterio de finalización
 
