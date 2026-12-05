@@ -583,3 +583,66 @@ python -m pytest -q tests agentes/pruebas_agente agentes/mcp/pruebas
 | E6 | [Análisis del protocolo y contexto](agentes/mcp/protocolo.md) |
 | E7 | [Seguridad](agentes/mcp/seguridad.md) · [Bitácora de IA](agentes/mcp/bitacora-ia.md) |
 | E8 | [ADR-011: exposición mediante MCP](docs/architecture/adr/011-exposicion-mcp.md) |
+
+## Desarrollo asistido por IA (Lab 12)
+
+Se desarrolló la HU-12 de BiblioUNSA: cálculo de multas por préstamos vencidos, excluyendo domingos y feriados proporcionados al módulo. Se mantuvieron las llamadas anteriores y la validación de tarifa negativa. Se emplearon GitHub Copilot en modo agente (VS Code) y ChatGPT como apoyo a la especificación, implementación, verificación y documentación.
+
+### Flujo de trabajo
+
+1. Contexto persistente en `AGENTS.md` y compuertas automatizadas.
+2. Especificación, plan y tareas en `specs/hu-12/`.
+3. TDD: pruebas en rojo, implementación en verde, refactorización y verificación final. Los commits `e31ab3f`, `dfb880c`, `5a9219e` y `60a7101` registran las cuatro tareas; las pruebas iniciales se mantuvieron sin cambios.
+4. Revisión automática y humana, con integración del PR #6 (`25012c4`) y cuatro comprobaciones de GitHub aprobadas.
+5. Comparación del borrador sin especificación con la versión TDD, ampliando las compuertas a ocho mediante cobertura de ramas.
+
+### Resultados y compuertas
+
+![Comparación de las ocho compuertas de calidad de la HU-12](docs/lab12/figuras/compuertas-hu12.png)
+
+| Indicador (E5) | Borrador con prompt vago | Versión TDD |
+|---|---:|---:|
+| Pruebas dirigidas | 12/14 | 14/14 |
+| Cobertura de líneas | 100 % | 100 % |
+| Cobertura de ramas | 100 % | 100 % |
+| Complejidad máxima | A (CC=5) | A (CC=4) |
+| Compuertas aprobadas | 7/8 | 8/8 |
+
+El borrador presentó dos fallos por desbordamiento al incrementar `date.max`. El código final superó ambos casos adicionales sin cambios en las pruebas originales de TDD. La suite de regresión `tests/` obtuvo 107 pruebas aprobadas en E5. La cobertura por sí sola no demuestra ausencia de errores; los resultados se limitan al alcance verificado.
+
+### Experimento de productividad
+
+| Integrante | Tarea | Modalidad | Minutos | Compuertas al primer intento |
+|---|---|---|---:|---:|
+| 1 | T-A | Con IA | 0.40 | 8/8 |
+| 1 | T-B | Sin IA | 3.00 | 7/8 |
+| 2 | T-B | Con IA | 0.51 | 8/8 |
+| 2 | T-A | Sin IA | 1.60 | 8/8 |
+
+El promedio con IA fue 0.455 min (27.3 s), frente a 2.30 min (138 s) sin IA: reducción observada del 80.22 %. Las cuatro ejecuciones terminaron con ocho compuertas aprobadas según las mediciones comunicadas. La muestra de dos integrantes y las tareas pequeñas impiden generalizar el resultado. El contraste con DORA 2025 y METR 2025, las limitaciones y el estado de las revisiones cruzadas se documentan en el informe del experimento.
+
+### Reproducción
+
+Desde la raíz del repositorio:
+
+```powershell
+python -m pip install -r requirements-lab12.txt
+$env:Path += ";" + (python -c "import sysconfig; print(sysconfig.get_path('scripts'))")
+python -m pytest -q tests/
+python calidad/verificar.py reservas.multas --salida docs/lab12/compuertas/e8-final.json
+```
+
+### Documentación y evidencias
+
+| Ejercicio | Archivos |
+|---|---|
+| E1 | [Reglas para IA](AGENTS.md) · [Estado inicial](docs/lab12/estado-inicial.md) |
+| E2 | [Especificación](specs/hu-12/spec.md) · [Plan](specs/hu-12/plan.md) · [Tareas](specs/hu-12/tasks.md) |
+| E3 | [Pruebas HU-12](tests/test_hu12_multas.py) · [Sesión de IA](docs/lab12/sesion-ia.md) · [Verificación](docs/lab12/verificacion-hu12.md) |
+| E4 | [Revisión del PR](docs/lab12/revision-pr.md) |
+| E5 | [Comparación](docs/lab12/comparacion-e5.md) · [Compuertas del borrador](docs/lab12/compuertas/e5-borrador.json) · [Compuertas finales](docs/lab12/compuertas/e5-final.json) |
+| E6 | [Mediciones CSV](docs/lab12/experimento.csv) · [Análisis](docs/lab12/experimento.md) |
+| E7 | [Bitácora de IA](docs/lab12/bitacora-ia.md) |
+| E8 | [ADR-012: política de uso de IA](docs/architecture/adr/012-uso-de-ia.md) |
+
+El equipo es responsable de los cambios asistidos por IA. Se utilizan datos ficticios, dependencias aprobadas, pruebas y revisión humana; no se fusionan cambios que el equipo no comprenda.
