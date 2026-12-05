@@ -33,6 +33,31 @@ La falta de evaluación de las herramientas no demuestra defectos de estilo, seg
 - Evidencia de ejecución: `docs/lab12/compuertas/e3-t1-rojo.json`.
 - Asistente en modo agente: nombre pendiente de confirmar por el equipo; se recibió el resultado de la revisión, pero no se indicó la herramienta utilizada.
 
-## T2 a T4
+## T2 — Implementación mínima en verde
 
-Pendientes. Agregar por tarea el prompt realmente utilizado, resumen de respuesta, decisión del equipo y motivo, resultados de pruebas y compuertas y archivos afectados.
+**Prompt de revisión proporcionado:**
+
+> Lee AGENTS.md y los archivos spec.md, plan.md y tasks.md de specs/hu-12/. Trabaja únicamente en la tarea T2. Revisa la implementación propuesta en src/reservas/multas.py y comprueba que satisface todos los criterios de aceptación de la HU-12. Verifica que se excluyan correctamente domingos y feriados, que se mantenga la compatibilidad con las llamadas anteriores y que no se dupliquen reglas de negocio. No modifiques las pruebas ni agregues dependencias. Ejecuta las pruebas de aceptación, la suite completa y las siete compuertas de calidad. Resume los resultados, los posibles problemas detectados y si la implementación cumple con T2. No realices todavía la refactorización de T3.
+
+**Propuesta de ChatGPT:** ampliar `calcular_multa` con el parámetro opcional `feriados`, convertir el calendario en un conjunto y excluir domingos y feriados al recorrer los días posteriores al vencimiento. Conservar la validación de tarifa y las llamadas existentes.
+
+**Resumen de la revisión comunicada:** el código cumple los criterios de aceptación, maneja duplicados, conserva la regla de domingos y la compatibilidad, y no incorpora dependencias ni cambia las pruebas. El único cambio de implementación verificado fue `src/reservas/multas.py`.
+
+| Indicador | Resultado comunicado |
+|---|---|
+| Pruebas HU-12 | 12 aprobadas |
+| Suite completa | 105 aprobadas, 0 fallidas |
+| Cobertura de `reservas.multas` | 100 % |
+| Compuertas en la revisión | 4/7 aprobadas |
+| Ruff, Bandit y Radon | No evaluadas por PATH |
+
+La verificación funcional está en verde. Para cerrar las compuertas se debe repetir el verificador desde PowerShell con la carpeta Scripts en PATH y conservar el resultado real en `docs/lab12/compuertas/e3-t2-verde.json`. No se declara un resultado de 7/7 sin esa ejecución.
+
+**Decisión del equipo (propuesta para ratificar): aceptada funcionalmente.** La implementación satisface los escenarios y reutiliza la función existente. Se acepta mantener el cambio y conservar intactas las pruebas, condicionado a que se confirmen las siete compuertas antes del commit de cierre. La falta de evaluación de herramientas no se interpreta como ausencia de hallazgos.
+
+- Asistencia: ChatGPT para la propuesta; nombre del asistente que realizó la revisión pendiente de identificar.
+- Evidencia: `docs/lab12/compuertas/e3-t2-verde.json`.
+
+## T3 a T4
+
+Pendientes. Registrar prompts, respuestas, decisiones y resultados reales por tarea.
