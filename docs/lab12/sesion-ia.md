@@ -89,4 +89,30 @@ La verificación funcional está en verde. Para cerrar las compuertas se debe re
 
 ## T4 — Verificación final y registro
 
-Pendiente de ejecución y registro por el equipo.
+**Prompt de revisión proporcionado:**
+
+> Lee AGENTS.md y los archivos spec.md, plan.md y tasks.md de specs/hu-12/. Trabaja únicamente en la tarea T4: verificación final y registro. Revisa docs/lab12/verificacion-hu12.md y comprueba la correspondencia de todos los criterios de aceptación con tests/test_hu12_multas.py. Verifica mediante el historial de Git que las pruebas se escribieron antes de implementar la funcionalidad y que no se modificaron posteriormente para hacerlas pasar. Ejecuta las pruebas de aceptación, la suite completa y las siete compuertas de calidad. Configura la carpeta Scripts de Python en PATH si es necesario. Guarda la evidencia en docs/lab12/compuertas/e3-t4-final.json. No modifiques el código fuente, las pruebas ni las dependencias. Resume los resultados reales, los criterios satisfechos y los posibles problemas pendientes. No abras todavía el Pull Request ni comiences E4.
+
+**Propuesta de ChatGPT:** consolidar la matriz de trazabilidad, comprobar el historial de TDD y repetir las verificaciones sin cambiar código fuente ni pruebas.
+
+**Resumen de la respuesta comunicada:** los 12 casos cubren los criterios de la HU-12. El historial confirma que las pruebas se crearon en `e31ab3f` (T1), antes de la implementación en `dfb880c` (T2) y la refactorización en `5a9219e` (T3). Se informó que el hash de `tests/test_hu12_multas.py` coincide entre T1 y el estado actual y que no existen diferencias posteriores en este archivo ni en `tests/test_issue_01.py`.
+
+| Indicador | Resultado comunicado |
+|---|---|
+| Pruebas HU-12 | 12 aprobadas |
+| Suite completa | 105 aprobadas |
+| Pruebas dirigidas HU-12 y regresión | 14 aprobadas |
+| Dependencias | Aprobada |
+| Cobertura de `reservas.multas` | 100 % |
+| Ruff | 0 hallazgos |
+| Bandit | Sin hallazgos |
+| Radon | Máximo A (CC=4) |
+| Secretos | 0 posibles |
+| Compuertas finales | 7/7 aprobadas |
+
+**Decisión del equipo (propuesta para ratificar): aceptada.** Se acepta la verificación final porque los criterios de aceptación están respaldados por las pruebas y las siete compuertas. El historial demuestra que las pruebas se escribieron antes del código y permanecieron intactas. Se propone cerrar E3 sin cambios adicionales de implementación y pasar a la revisión automática y humana del PR en E4.
+
+- Evidencia: `docs/lab12/compuertas/e3-t4-final.json`.
+- Asistencia: ChatGPT para la propuesta y el registro; nombre del asistente en modo agente pendiente de confirmar por el equipo.
+- Los hashes y resultados son los comunicados por el equipo, no una consulta independiente al repositorio remoto.
+- Pendientes de cierre: ratificar la decisión, registrar el commit T4 y realizar la revisión humana y el CI del PR en E4.
