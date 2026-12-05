@@ -16,7 +16,7 @@
 
 ## Compuertas obligatorias
 - `python -m pytest -q tests/`: regresión del núcleo del proyecto.
-- `python calidad/verificar.py reservas.multas`: dependencias aprobadas, pruebas, cobertura de líneas del módulo >= 85 %, Ruff, Bandit, Radon (máximo B) y secretos. Cualquier fallo impide aprobar el cambio.
+- `python calidad/verificar.py reservas.multas`: dependencias aprobadas, pruebas, cobertura de líneas del módulo >= 85 %, cobertura de ramas del módulo >= 85 %, Ruff, Bandit, Radon (máximo B) y secretos. Cualquier fallo impide aprobar el cambio.
 - Conservar los workflows previos y los contratos de arquitectura; no desactivar verificaciones para aprobar CI.
 
 ## Prohibiciones

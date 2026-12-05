@@ -1,0 +1,31 @@
+"""Cálculo de multa por retraso (regla de laboratorio)."""
+from collections.abc import Iterable
+from datetime import date, timedelta
+from decimal import Decimal
+
+
+def calcular_multa(
+    vencimiento: date,
+    devolucion: date,
+    tarifa: Decimal,
+    feriados: Iterable[date] = (),
+) -> Decimal:
+    """Calcula la mora, contando únicamente días hábiles de devolución.
+
+    Se cuenta desde el día posterior al vencimiento hasta la devolución,
+    incluyendo ambos extremos del intervalo de retraso. Los domingos y las
+    fechas recibidas en ``feriados`` no se cobran.
+    """
+    if tarifa < 0:
+        raise ValueError("La tarifa no puede ser negativa")
+
+    fechas_feriados = set(feriados)
+    dias_cobrables = 0
+    dia = vencimiento + timedelta(days=1)
+
+    while dia <= devolucion:
+        if dia.weekday() != 6 and dia not in fechas_feriados:
+            dias_cobrables += 1
+        dia += timedelta(days=1)
+
+    return tarifa * dias_cobrables

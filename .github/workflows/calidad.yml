@@ -10,7 +10,7 @@ jobs:
           python-version: "3.12"
       - name: Instalar dependencias del Lab 12
         run: python -m pip install -r requirements-lab12.txt
-      - name: Regresión y siete compuertas de multas
+      - name: Regresión y ocho compuertas de multas
         run: python calidad/verificar.py reservas.multas
       - name: Guardar evidencia de compuertas
         if: always()
