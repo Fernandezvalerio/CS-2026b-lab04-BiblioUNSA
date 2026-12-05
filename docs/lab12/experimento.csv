@@ -1,0 +1,5 @@
+tarea,integrante,modo,herramienta,minutos,iteraciones_con_ia,compuertas_aprobadas_primer_intento,defectos_en_revision,comprende_todo_el_codigo,intentos_verificacion,compuertas_finales,defectos_en_pruebas
+T-A,Integrante 1,con_ia,GitHub Copilot,0.40,1,8/8,pendiente,Sí,1,8/8,0
+T-B,Integrante 1,sin_ia,-,3.00,0,7/8,pendiente,pendiente,2,8/8,1
+T-B,Integrante 2,con_ia,GitHub Copilot,0.51,1,8/8,pendiente,Sí,1,8/8,0
+T-A,Integrante 2,sin_ia,-,1.60,0,8/8,pendiente,Sí,1,8/8,0
