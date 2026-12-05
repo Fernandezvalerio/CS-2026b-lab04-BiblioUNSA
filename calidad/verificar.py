@@ -1,4 +1,4 @@
-"""Siete compuertas de calidad de un módulo Python de BiblioUNSA.
+"""Ocho compuertas de calidad de un módulo Python de BiblioUNSA.
 
 Uso: python calidad/verificar.py reservas.multas
      python calidad/verificar.py borrador_ia.multas --tests tests/test_hu12_multas.py
@@ -16,6 +16,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 UMBRAL_COBERTURA = 85
+UMBRAL_RAMAS = 85
 APROBADAS = {
     linea.strip()
     for linea in (RAIZ / "calidad/dependencias_aprobadas.txt").read_text(encoding="utf-8").splitlines()
@@ -64,7 +65,7 @@ def g_pruebas(modulo, archivo, tests):
     with tempfile.TemporaryDirectory() as temporal:
         reporte = Path(temporal) / "coverage.json"
         r = correr([sys.executable, "-m", "pytest", "-q", "--color=no", "-p", "no:cacheprovider",
-                    *tests, f"--cov={modulo}", f"--cov-report=json:{reporte}"], modulo)
+                    *tests, f"--cov={modulo}", "--cov-branch", f"--cov-report=json:{reporte}"], modulo)
         lineas = r.stdout.strip().splitlines()
         resumen = lineas[-1] if lineas else "Sin salida de pytest"
         pasadas = re.search(r"(\d+) passed", resumen)
@@ -73,15 +74,24 @@ def g_pruebas(modulo, archivo, tests):
         if not pruebas["ok"]:
             print(r.stdout, r.stderr, sep="\n")
         cobertura = resultado(False, "No hay cobertura válida del módulo")
+        ramas = resultado(False, "No hay cobertura de ramas válida del módulo")
         if reporte.is_file():
             datos = json.loads(reporte.read_text(encoding="utf-8"))["files"]
             for nombre, valores in datos.items():
                 if (RAIZ / nombre).resolve() == archivo:
-                    porcentaje = valores["summary"]["percent_covered"]
+                    resumen_cov = valores["summary"]
+                    total_lineas = resumen_cov["num_statements"]
+                    porcentaje = 100 * resumen_cov["covered_lines"] / total_lineas if total_lineas else 100.0
                     cobertura = resultado(porcentaje >= UMBRAL_COBERTURA,
                                           f"{porcentaje:.2f} % (mínimo {UMBRAL_COBERTURA} %)", porcentaje)
+                    total_ramas = resumen_cov["num_branches"]
+                    cubiertas = resumen_cov["covered_branches"]
+                    porcentaje_ramas = 100 * cubiertas / total_ramas if total_ramas else 100.0
+                    detalle_ramas = (f"{porcentaje_ramas:.2f} % ({cubiertas}/{total_ramas}; "
+                                     f"mínimo {UMBRAL_RAMAS} %)") if total_ramas else "Sin ramas medibles (100 %)"
+                    ramas = resultado(porcentaje_ramas >= UMBRAL_RAMAS, detalle_ramas, porcentaje_ramas)
                     break
-        return pruebas, cobertura
+        return pruebas, cobertura, ramas
 
 
 def ejecutar_herramienta(nombre, argumentos, modulo, codigos_validos):
@@ -149,13 +159,14 @@ def segura(funcion, *args):
 def verificar(modulo, tests, salida):
     archivo = localizar(modulo)
     try:
-        pruebas, cobertura = g_pruebas(modulo, archivo, tests)
+        pruebas, cobertura, ramas = g_pruebas(modulo, archivo, tests)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
-        pruebas = cobertura = resultado(False, f"No evaluada: {error}")
+        pruebas = cobertura = ramas = resultado(False, f"No evaluada: {error}")
     compuertas = {
         "Dependencias aprobadas": segura(g_dependencias, archivo),
         "Pruebas": pruebas,
         "Cobertura": cobertura,
+        "Cobertura de ramas": ramas,
         "Ruff (estilo y errores)": segura(g_ruff, archivo, modulo),
         "Bandit (seguridad)": segura(g_bandit, archivo, modulo),
         "Radon (complejidad)": segura(g_radon, archivo, modulo),

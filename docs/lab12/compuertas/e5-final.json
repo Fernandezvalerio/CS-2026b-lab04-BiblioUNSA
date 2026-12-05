@@ -1,0 +1,42 @@
+{
+  "Dependencias aprobadas": {
+    "ok": true,
+    "detalle": "3 importaciones aprobadas",
+    "valor": 0
+  },
+  "Pruebas": {
+    "ok": true,
+    "detalle": "14 passed in 0.10s (salida 0)",
+    "valor": 14
+  },
+  "Cobertura": {
+    "ok": true,
+    "detalle": "100.00 % (mínimo 85 %)",
+    "valor": 100.0
+  },
+  "Cobertura de ramas": {
+    "ok": true,
+    "detalle": "100.00 % (6/6; mínimo 85 %)",
+    "valor": 100.0
+  },
+  "Ruff (estilo y errores)": {
+    "ok": true,
+    "detalle": "0 hallazgo(s)",
+    "valor": 0
+  },
+  "Bandit (seguridad)": {
+    "ok": true,
+    "detalle": "Sin hallazgos",
+    "valor": 0
+  },
+  "Radon (complejidad)": {
+    "ok": true,
+    "detalle": "Máximo A (CC=4)",
+    "valor": 4
+  },
+  "Secretos en el código": {
+    "ok": true,
+    "detalle": "0 posible(s) secreto(s)",
+    "valor": 0
+  }
+}
