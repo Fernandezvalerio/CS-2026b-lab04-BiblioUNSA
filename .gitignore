@@ -5,3 +5,8 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Artefactos locales de las herramientas de calidad (Lab 12)
+.coverage
+.coverage.*
+.ruff_cache/

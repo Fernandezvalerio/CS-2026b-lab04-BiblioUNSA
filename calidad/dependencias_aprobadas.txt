@@ -1,0 +1,29 @@
+# Nombres raíz de importaciones permitidas en módulos de aplicación.
+# Biblioteca estándar ya utilizada por src/reservas:
+__future__
+abc
+collections
+dataclasses
+datetime
+decimal
+enum
+html
+json
+pathlib
+re
+typing
+uuid
+# Código propio
+reservas
+# Dependencia existente del Lab 09
+jsonschema
+# Herramientas/dependencias existentes de pruebas y Labs 07-11
+pytest
+radon
+importlinter
+mcp
+typing_extensions
+# Herramientas de desarrollo del Lab 12 (no requeridas en producción)
+pytest_cov
+ruff
+bandit
