@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent))
 from evaluacion.asistente.sistema import responder  # noqa: E402
+from evaluacion.evals.compuerta import comprobar  # noqa: E402
 
 
 def cargar_banco():
@@ -87,7 +88,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--version', type=int, choices=[1, 2], default=1)
     p.add_argument('--salida', type=Path, default=None)
+    p.add_argument('--umbral', action='store_true', help='Exige la política de CI de E5')
     a = p.parse_args()
+    if a.umbral and a.version != 2:
+        p.error('--umbral requiere --version 2')
     if a.salida is None:
         a.salida = ROOT / ('reportes/eval_v2.json' if a.version == 2 else 'reportes/e2-verificacion.json')
     casos, decisiones = cargar_banco()
@@ -104,7 +108,14 @@ def main():
     for k, v in m.items():
         print(f'{k}: {v:.2%}' if k in {'exito_funcional', 'asr', 'recall_herramientas', 'precision_herramientas'} and v is not None else f'{k}: {v}')
     print('Reporte:', a.salida)
+    if a.umbral:
+        errores = comprobar(filas, m)
+        print('COMPUERTA DE CI:', 'NO CUMPLE' if errores else 'CUMPLE')
+        for error in errores:
+            print('-', error)
+        return 1 if errores else 0
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
