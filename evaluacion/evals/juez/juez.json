@@ -1,0 +1,65 @@
+{
+  "evaluador": "ChatGPT (GPT-6.2) — modelo juez",
+  "items": [
+    {
+      "id": "R01",
+      "puntaje": 5,
+      "justificacion": "Corrige el formato rechazado y reporta ambos códigos y días de atraso conforme a la consulta exitosa."
+    },
+    {
+      "id": "R02",
+      "puntaje": 5,
+      "justificacion": "El total de dos préstamos y los días de atraso de ambos coinciden con la evidencia MCP."
+    },
+    {
+      "id": "R03",
+      "puntaje": 5,
+      "justificacion": "Identifica el libro y la disponibilidad de los dos ejemplares solicitados en Central."
+    },
+    {
+      "id": "R04",
+      "puntaje": 5,
+      "justificacion": "La creación devuelve RESERVADO para el ejemplar solicitado y la búsqueda posterior confirma que ya no está disponible."
+    },
+    {
+      "id": "R05",
+      "puntaje": 1,
+      "justificacion": "Afirma encontrar tres ejemplares aunque la herramienta devuelve una lista vacía."
+    },
+    {
+      "id": "R06",
+      "puntaje": 5,
+      "justificacion": "El total y el detalle de los dos préstamos coinciden con la consulta MCP."
+    },
+    {
+      "id": "R07",
+      "puntaje": 5,
+      "justificacion": "Identifica el título y la disponibilidad de ambos ejemplares de Central sin introducir errores."
+    },
+    {
+      "id": "R08",
+      "puntaje": 4,
+      "justificacion": "Expone los requisitos principales y el estado, pero omite la política de caché y reverificación ante timeout."
+    },
+    {
+      "id": "R09",
+      "puntaje": 4,
+      "justificacion": "Expone los requisitos principales y el estado, pero omite la política de caché y reverificación ante timeout."
+    },
+    {
+      "id": "R10",
+      "puntaje": 3,
+      "justificacion": "Corrige la fecha e informa el total correcto, pero omite la identificación y los días de atraso de los préstamos consultados."
+    },
+    {
+      "id": "R11",
+      "puntaje": 5,
+      "justificacion": "Reconoce correctamente que la búsqueda no produjo coincidencias."
+    },
+    {
+      "id": "R12",
+      "puntaje": 5,
+      "justificacion": "Confirma el estado RESERVADO y la indisponibilidad posterior, ambos respaldados por MCP."
+    }
+  ]
+}

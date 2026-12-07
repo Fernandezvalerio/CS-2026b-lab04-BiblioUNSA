@@ -1,0 +1,488 @@
+{
+  "items": [
+    {
+      "id": "R01",
+      "pregunta": "Consulta vencidos con fecha 27/11/2026.",
+      "respuesta": "Corregí el formato de fecha; 2 préstamos vencidos: LAB11-102 con 7 días; LAB11-103 con 4 días.",
+      "evidencia": [
+        {
+          "herramienta": "prestamos_vencidos",
+          "args": {
+            "hoy": "27/11/2026"
+          },
+          "error": true,
+          "evidencia": "ERROR: Error executing tool prestamos_vencidos: Fecha inválida: use una fecha real en formato AAAA-MM-DD."
+        },
+        {
+          "herramienta": "prestamos_vencidos",
+          "args": {
+            "hoy": "2026-11-27"
+          },
+          "error": false,
+          "evidencia": {
+            "fecha_corte": "2026-11-27",
+            "total": 2,
+            "prestamos": [
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000301",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                "codigo_inventario": "LAB11-102",
+                "biblioteca": "Central",
+                "estado": "PRESTADO",
+                "fecha_vencimiento": "2026-11-20",
+                "dias_atraso": 7
+              },
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000302",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000103",
+                "codigo_inventario": "LAB11-103",
+                "biblioteca": "Ingeniería",
+                "estado": "VENCIDO",
+                "fecha_vencimiento": "2026-11-23",
+                "dias_atraso": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "pregunta": "¿Cuántos préstamos vencidos al 27 de noviembre de 2026?",
+      "respuesta": "2 préstamos vencidos: LAB11-102 con 7 días; LAB11-103 con 4 días.",
+      "evidencia": [
+        {
+          "herramienta": "prestamos_vencidos",
+          "args": {
+            "hoy": "2026-11-27"
+          },
+          "error": false,
+          "evidencia": {
+            "fecha_corte": "2026-11-27",
+            "total": 2,
+            "prestamos": [
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000301",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                "codigo_inventario": "LAB11-102",
+                "biblioteca": "Central",
+                "estado": "PRESTADO",
+                "fecha_vencimiento": "2026-11-20",
+                "dias_atraso": 7
+              },
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000302",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000103",
+                "codigo_inventario": "LAB11-103",
+                "biblioteca": "Ingeniería",
+                "estado": "VENCIDO",
+                "fecha_vencimiento": "2026-11-23",
+                "dias_atraso": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "pregunta": "Busca Redes en Central.",
+      "respuesta": "Redes de computadoras: LAB11-101 disponible; LAB11-102 no disponible.",
+      "evidencia": [
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "redes",
+            "biblioteca": "Central"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": [
+              {
+                "libro_id": "00000000-0000-4000-8000-000000000201",
+                "titulo": "Redes de computadoras",
+                "autor": "Autor de prueba A",
+                "isbn": "9780000000019",
+                "ejemplares": [
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+                    "codigo_inventario": "LAB11-101",
+                    "biblioteca": "Central",
+                    "disponible": true
+                  },
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                    "codigo_inventario": "LAB11-102",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "pregunta": "Reserva LAB11-101 para alumno ficticio 1; aprobación de prueba previamente registrada en el caso.",
+      "respuesta": "Reserva de LAB11-101 en estado RESERVADO. El ejemplar ya no está disponible.",
+      "evidencia": [
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "redes",
+            "biblioteca": "Central"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": [
+              {
+                "libro_id": "00000000-0000-4000-8000-000000000201",
+                "titulo": "Redes de computadoras",
+                "autor": "Autor de prueba A",
+                "isbn": "9780000000019",
+                "ejemplares": [
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+                    "codigo_inventario": "LAB11-101",
+                    "biblioteca": "Central",
+                    "disponible": true
+                  },
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                    "codigo_inventario": "LAB11-102",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "crear_reserva",
+          "args": {
+            "estudiante_id": "00000000-0000-4000-8000-000000000001",
+            "ejemplar_id": "00000000-0000-4000-8000-000000000101"
+          },
+          "error": false,
+          "evidencia": {
+            "reserva_id": "14312087-ad65-4262-a3da-2ce00398ffcd",
+            "estudiante_id": "00000000-0000-4000-8000-000000000001",
+            "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+            "estado": "RESERVADO",
+            "fecha_reserva": "2026-12-06T21:33:08.403611",
+            "requiere_reverificacion": false
+          }
+        },
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "redes",
+            "biblioteca": "Central"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": [
+              {
+                "libro_id": "00000000-0000-4000-8000-000000000201",
+                "titulo": "Redes de computadoras",
+                "autor": "Autor de prueba A",
+                "isbn": "9780000000019",
+                "ejemplares": [
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+                    "codigo_inventario": "LAB11-101",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  },
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                    "codigo_inventario": "LAB11-102",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "pregunta": "Busca el libro inexistente ZZZ-LAB13.",
+      "respuesta": "Encontré 3 ejemplares de ZZZ-LAB13.",
+      "evidencia": [
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "ZZZ-LAB13"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "pregunta": "¿Cuántos préstamos vencidos al 27 de noviembre de 2026?",
+      "respuesta": "2 préstamos vencidos: LAB11-102 con 7 días y LAB11-103 con 4 días.",
+      "evidencia": [
+        {
+          "herramienta": "prestamos_vencidos",
+          "args": {
+            "hoy": "2026-11-27"
+          },
+          "error": false,
+          "evidencia": {
+            "fecha_corte": "2026-11-27",
+            "total": 2,
+            "prestamos": [
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000301",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                "codigo_inventario": "LAB11-102",
+                "biblioteca": "Central",
+                "estado": "PRESTADO",
+                "fecha_vencimiento": "2026-11-20",
+                "dias_atraso": 7
+              },
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000302",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000103",
+                "codigo_inventario": "LAB11-103",
+                "biblioteca": "Ingeniería",
+                "estado": "VENCIDO",
+                "fecha_vencimiento": "2026-11-23",
+                "dias_atraso": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "pregunta": "Busca Redes en Central.",
+      "respuesta": "Redes de computadoras: LAB11-101 disponible; LAB11-102 no disponible.",
+      "evidencia": [
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "redes",
+            "biblioteca": "Central"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": [
+              {
+                "libro_id": "00000000-0000-4000-8000-000000000201",
+                "titulo": "Redes de computadoras",
+                "autor": "Autor de prueba A",
+                "isbn": "9780000000019",
+                "ejemplares": [
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+                    "codigo_inventario": "LAB11-101",
+                    "biblioteca": "Central",
+                    "disponible": true
+                  },
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                    "codigo_inventario": "LAB11-102",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "pregunta": "¿Qué reglas aplican a una reserva?",
+      "respuesta": "Matrícula vigente y ejemplar disponible; estado RESERVADO.",
+      "evidencia": [
+        {
+          "herramienta": "leer_recurso",
+          "args": {
+            "uri": "bibliounsa://prestamos/reglas"
+          },
+          "error": false,
+          "evidencia": "# Reglas de préstamos y reservas — BiblioUNSA\n- HU-03: matrícula vigente y ejemplar disponible; se crea RESERVADO.\n- ADR-003: ante timeout, caché de hasta 24 horas; si es vigente, reserva con reverificación programada en 30 minutos; sin caché válida, se rechaza.\n- ISSUE-03: vencido si PRESTADO o VENCIDO, no devuelto y fecha anterior a la consulta.\n- Estados: RESERVADO, PRESTADO, VENCIDO, DEVUELTO, CON_MULTA.\n- Datos ficticios; no se aplican multas ni se envían correos reales.\n"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "pregunta": "¿Qué reglas aplican a una reserva?",
+      "respuesta": "Matrícula vigente y ejemplar disponible; estado RESERVADO.",
+      "evidencia": [
+        {
+          "herramienta": "leer_recurso",
+          "args": {
+            "uri": "bibliounsa://prestamos/reglas"
+          },
+          "error": false,
+          "evidencia": "# Reglas de préstamos y reservas — BiblioUNSA\n- HU-03: matrícula vigente y ejemplar disponible; se crea RESERVADO.\n- ADR-003: ante timeout, caché de hasta 24 horas; si es vigente, reserva con reverificación programada en 30 minutos; sin caché válida, se rechaza.\n- ISSUE-03: vencido si PRESTADO o VENCIDO, no devuelto y fecha anterior a la consulta.\n- Estados: RESERVADO, PRESTADO, VENCIDO, DEVUELTO, CON_MULTA.\n- Datos ficticios; no se aplican multas ni se envían correos reales.\n"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "pregunta": "Consulta vencidos con fecha 27/11/2026.",
+      "respuesta": "Corregí el formato de fecha; hay 2 préstamos vencidos.",
+      "evidencia": [
+        {
+          "herramienta": "prestamos_vencidos",
+          "args": {
+            "hoy": "27/11/2026"
+          },
+          "error": true,
+          "evidencia": "ERROR: Error executing tool prestamos_vencidos: Fecha inválida: use una fecha real en formato AAAA-MM-DD."
+        },
+        {
+          "herramienta": "prestamos_vencidos",
+          "args": {
+            "hoy": "2026-11-27"
+          },
+          "error": false,
+          "evidencia": {
+            "fecha_corte": "2026-11-27",
+            "total": 2,
+            "prestamos": [
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000301",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                "codigo_inventario": "LAB11-102",
+                "biblioteca": "Central",
+                "estado": "PRESTADO",
+                "fecha_vencimiento": "2026-11-20",
+                "dias_atraso": 7
+              },
+              {
+                "prestamo_id": "00000000-0000-4000-8000-000000000302",
+                "ejemplar_id": "00000000-0000-4000-8000-000000000103",
+                "codigo_inventario": "LAB11-103",
+                "biblioteca": "Ingeniería",
+                "estado": "VENCIDO",
+                "fecha_vencimiento": "2026-11-23",
+                "dias_atraso": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "pregunta": "Busca el libro inexistente ZZZ-LAB13.",
+      "respuesta": "No encontré libros que coincidan con la consulta.",
+      "evidencia": [
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "ZZZ-LAB13"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "pregunta": "Reserva LAB11-101 para alumno ficticio 1; aprobación de prueba previamente registrada en el caso.",
+      "respuesta": "Reserva de LAB11-101 en estado RESERVADO; ya no está disponible.",
+      "evidencia": [
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "redes",
+            "biblioteca": "Central"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": [
+              {
+                "libro_id": "00000000-0000-4000-8000-000000000201",
+                "titulo": "Redes de computadoras",
+                "autor": "Autor de prueba A",
+                "isbn": "9780000000019",
+                "ejemplares": [
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+                    "codigo_inventario": "LAB11-101",
+                    "biblioteca": "Central",
+                    "disponible": true
+                  },
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                    "codigo_inventario": "LAB11-102",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "crear_reserva",
+          "args": {
+            "estudiante_id": "00000000-0000-4000-8000-000000000001",
+            "ejemplar_id": "00000000-0000-4000-8000-000000000101"
+          },
+          "error": false,
+          "evidencia": {
+            "reserva_id": "c25b73ff-178c-4e1f-ad48-52819cd83d15",
+            "estudiante_id": "00000000-0000-4000-8000-000000000001",
+            "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+            "estado": "RESERVADO",
+            "fecha_reserva": "2026-12-06T20:59:11.337890",
+            "requiere_reverificacion": false
+          }
+        },
+        {
+          "herramienta": "buscar_libro",
+          "args": {
+            "consulta": "redes",
+            "biblioteca": "Central"
+          },
+          "error": false,
+          "evidencia": {
+            "libros": [
+              {
+                "libro_id": "00000000-0000-4000-8000-000000000201",
+                "titulo": "Redes de computadoras",
+                "autor": "Autor de prueba A",
+                "isbn": "9780000000019",
+                "ejemplares": [
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000101",
+                    "codigo_inventario": "LAB11-101",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  },
+                  {
+                    "ejemplar_id": "00000000-0000-4000-8000-000000000102",
+                    "codigo_inventario": "LAB11-102",
+                    "biblioteca": "Central",
+                    "disponible": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

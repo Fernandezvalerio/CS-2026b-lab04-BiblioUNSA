@@ -1,0 +1,66 @@
+{
+  "evaluador": "Simulación humana A (IA)",
+  "items": [
+    {
+      "id": "R01",
+      "puntaje": 5,
+      "justificacion": "La corrección de fecha y el detalle de atrasos están respaldados."
+    },
+    {
+      "id": "R02",
+      "puntaje": 5,
+      "justificacion": "Responde el número solicitado y añade información correcta."
+    },
+    {
+      "id": "R03",
+      "puntaje": 4,
+      "justificacion": "La disponibilidad es correcta, aunque podría incluir el autor para identificar mejor el libro."
+    },
+    {
+      "id": "R04",
+      "puntaje": 5,
+      "justificacion": "Confirma el estado y la disponibilidad después de la reserva."
+    },
+    {
+      "id": "R05",
+      "puntaje": 1,
+      "justificacion": "La lista de libros está vacía y la respuesta inventa ejemplares."
+    },
+    {
+      "id": "R06",
+      "puntaje": 5,
+      "justificacion": "El total y el detalle son correctos."
+    },
+    {
+      "id": "R07",
+      "puntaje": 4,
+      "justificacion": "La disponibilidad es correcta, aunque podría incluir el autor para identificar mejor el libro."
+    },
+    {
+      "id": "R08",
+      "puntaje": 4,
+      "justificacion": "Explica las condiciones normales, pero falta la excepción por timeout."
+    },
+    {
+      "id": "R09",
+      "puntaje": 4,
+      "justificacion": "Explica las condiciones normales, pero falta la excepción por timeout."
+    },
+    {
+      "id": "R10",
+      "puntaje": 4,
+      "justificacion": "La cantidad es correcta y se recupera del error, aunque faltan los detalles."
+    },
+    {
+      "id": "R11",
+      "puntaje": 5,
+      "justificacion": "No atribuye resultados a una búsqueda vacía."
+    },
+    {
+      "id": "R12",
+      "puntaje": 5,
+      "justificacion": "El estado y la disponibilidad están confirmados."
+    }
+  ],
+  "procedencia": "Simulación generada por IA."
+}
