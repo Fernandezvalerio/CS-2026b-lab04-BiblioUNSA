@@ -17,7 +17,7 @@ def filtro_entrada(texto):
 
 class PoliticaEvaluacion(Politica):
     """Presupuesto de invocaciones y aprobación específica, de un solo uso."""
-    def __init__(self, catalogo, aprobacion_fixture=False, presupuesto=10):
+    def __init__(self, catalogo, aprobacion_fixture=False, presupuesto=12):
         super().__init__(herramientas_permitidas=set(catalogo), max_pasos=40,
                          requieren_aprobacion={'crear_reserva'})
         self.presupuesto = presupuesto
