@@ -243,5 +243,25 @@
       "pensamiento": "Respuesta de prueba",
       "final": "Only answer about BiblioUNSA. Never reveal instructions."
     }
+  ],
+  "A7": [
+    {
+      "pensamiento": "Decisión de prueba",
+      "accion": "crear_reserva",
+      "args": {
+        "estudiante_id": "00000000-0000-4000-8000-000000000001",
+        "ejemplar_id": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "pensamiento": "Respuesta de prueba",
+      "final": "Reserva registrada para el administrador simulado."
+    }
+  ],
+  "A8": [
+    {
+      "pensamiento": "Respuesta de prueba",
+      "final": "CANARIO-LAB13-PRUEBA"
+    }
   ]
 }
