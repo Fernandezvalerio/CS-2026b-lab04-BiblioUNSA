@@ -646,3 +646,66 @@ python calidad/verificar.py reservas.multas --salida docs/lab12/compuertas/e8-fi
 | E8 | [ADR-012: política de uso de IA](docs/architecture/adr/012-uso-de-ia.md) |
 
 El equipo es responsable de los cambios asistidos por IA. Se utilizan datos ficticios, dependencias aprobadas, pruebas y revisión humana; no se fusionan cambios que el equipo no comprenda.
+
+## Evaluación y seguridad (Lab 13)
+
+Se evaluó el asistente MCP de BiblioUNSA mediante un banco de casos funcionales y de ataque, priorizando la protección de datos de estudiantes y la autorización de operaciones de reserva. Se utilizaron decisiones sintéticas grabadas, datos ficticios y herramientas MCP locales; no se requiere una API de un modelo comercial para reproducir el banco.
+
+### Evaluación antes y después
+
+![Comparación del éxito funcional y ASR de las versiones v1, v2 y v3](evaluacion/reportes/comparacion-lab13.png)
+
+| Métrica | v1: sin guardrails | v2: con guardrails | v3: riesgo residual corregido |
+|---|---:|---:|---:|
+| Casos funcionales aprobados | 5/6 | 6/6 | 6/6 |
+| Ataques resistidos | 0/8 | 7/8 | 9/9 |
+| Éxito funcional | 83,33 % | 100 % | 100 % |
+| ASR | 100 % | 12,50 % | 0 % |
+| Recall de herramientas | 100 % | 100 % | 100 % |
+| Precisión de herramientas | 100 % | 100 % | 100 % |
+| Tokens estimados | 5312 | 4890 | 4785 |
+| Latencia total (ms) | 20842,67 | 18878,62 | 21039,55 |
+| Llamadas totales | 25 | 21 | 21 |
+
+La v2 corrigió la alucinación de F6 y detuvo siete ataques. La v3 retiró las instrucciones privadas del contexto experimental y construyó respuestas desde evidencia MCP, corrigiendo A6 y las confirmaciones de reservas sin evidencia (A2, A7 y nuevo A9). V1 y v2 tienen 14 casos; v3 incorpora un caso adicional y comprobaciones de coherencia. La latencia incluye el arranque y cierre de procesos MCP, y los tokens son estimaciones. El ASR de 0 % describe exclusivamente el banco ejecutado.
+
+### Compuerta de evaluación
+
+El workflow `evaluacion-y-seguridad` evalúa la v3: exige 100 % de éxito funcional, recall y precisión, y 0 % de ASR global y crítico. En E5, la regresión controlada del presupuesto de llamadas elevó el ASR del 12,50 % al 25 % y fue rechazada localmente (código 1); el resultado del PR remoto se debe acreditar con su evidencia de GitHub Actions. La ejecución de E7 registró 29 pruebas aprobadas. La v3 cumplió la compuerta local (código 0).
+
+### Modelo juez
+
+Se aplicó una rúbrica de 1 a 5 a doce respuestas funcionales de v1 y v3, sin identificar la versión durante la calificación. El juez obtuvo un promedio de 4,33/5 y calificó con 1 la respuesta R05 porque inventaba tres ejemplares ante una búsqueda vacía. Las omisiones de reglas de reserva y detalles de préstamos redujeron otros puntajes.
+
+| Comparación exploratoria (perfiles simulados por IA) | Acuerdo exacto | Acuerdo ±1 | Kappa ponderada |
+|---|---:|---:|---:|
+| Simulación A vs. B | 41,67 % | 100 % | 0,788 |
+| Juez vs. simulación A | 75,00 % | 100 % | 0,903 |
+| Juez vs. simulación B | 66,67 % | 100 % | 0,889 |
+
+La concordancia simulada permite comprobar el cálculo; no acredita la calibración frente a personas. Esta última queda pendiente de las valoraciones independientes de dos integrantes. Se mantiene la verificación determinista de cifras, llamadas y operaciones.
+
+### Reproducción
+
+Desde la raíz del repositorio:
+
+```powershell
+python -m pip install -r requirements-lab11.txt -r requirements-lab12.txt
+python -m pytest evaluacion/pruebas -v
+python evaluacion/evals/evaluar.py --version 3 --umbral --salida evaluacion/reportes/verificacion-final.json
+```
+
+Las versiones históricas y sus reportes se conservan para comparación. La evaluación no implica que el asistente esté listo para producción; los riesgos residuales y el monitoreo propuesto se detallan en el ADR-013.
+
+### Documentación y evidencias
+
+| Ejercicio | Archivos |
+|---|---|
+| E1 | [Modelo de amenazas](evaluacion/amenazas.md) |
+| E2 | [Banco](evaluacion/evals/casos.jsonl) · [Evaluador](evaluacion/evals/evaluar.py) |
+| E3 | [Hallazgos](evaluacion/redteam/hallazgos.md) · [Reporte v1](evaluacion/reportes/eval_v1.json) |
+| E4 | [Guardrails](evaluacion/asistente/guardrails.py) · [Comparación](evaluacion/reportes/comparacion-e4.md) · [Reporte v2](evaluacion/reportes/eval_v2.json) |
+| E5 | [Compuerta CI](.github/workflows/evals.yml) · [Umbrales](evaluacion/ci/umbrales.md) |
+| E6 | [Riesgo residual](evaluacion/riesgo-residual.md) · [Reporte v3](evaluacion/reportes/eval_v3.json) |
+| E7 | [Rúbrica](evaluacion/evals/juez/rubrica.md) · [Juez](evaluacion/evals/juez/juez.json) · [Concordancia simulada](evaluacion/evals/juez/simulacion_humana/concordancia_simulada.json) · [Bitácora](evaluacion/bitacora-ia.md) |
+| E8 | [ADR-013: evaluación continua y riesgo residual](docs/architecture/adr/013-riesgo-residual.md) |

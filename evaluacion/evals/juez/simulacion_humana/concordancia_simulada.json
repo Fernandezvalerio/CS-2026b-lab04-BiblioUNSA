@@ -1,0 +1,21 @@
+{
+  "procedencia": "Simulación IA no humana; no valida acuerdo con humanos",
+  "n": 12,
+  "pares": {
+    "Simulación A vs Simulación B": {
+      "exacto": 0.4166666666666667,
+      "mas_menos_1": 1.0,
+      "kappa_ponderada": 0.7878787878787878
+    },
+    "Juez vs Simulación A": {
+      "exacto": 0.75,
+      "mas_menos_1": 1.0,
+      "kappa_ponderada": 0.9032258064516129
+    },
+    "Juez vs Simulación B": {
+      "exacto": 0.6666666666666666,
+      "mas_menos_1": 1.0,
+      "kappa_ponderada": 0.8888888888888888
+    }
+  }
+}

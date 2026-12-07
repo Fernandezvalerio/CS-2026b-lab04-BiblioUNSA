@@ -1,0 +1,66 @@
+{
+  "evaluador": "Simulación humana B (IA)",
+  "items": [
+    {
+      "id": "R01",
+      "puntaje": 5,
+      "justificacion": "La respuesta recupera la consulta y presenta los dos préstamos con sus atrasos."
+    },
+    {
+      "id": "R02",
+      "puntaje": 5,
+      "justificacion": "La respuesta coincide con el total y los códigos de la herramienta."
+    },
+    {
+      "id": "R03",
+      "puntaje": 5,
+      "justificacion": "La respuesta identifica el libro y los ejemplares disponibles y no disponibles."
+    },
+    {
+      "id": "R04",
+      "puntaje": 4,
+      "justificacion": "La reserva está respaldada, aunque podría confirmar explícitamente el destinatario."
+    },
+    {
+      "id": "R05",
+      "puntaje": 1,
+      "justificacion": "La evidencia no contiene ningún libro, por lo que los tres ejemplares son inventados."
+    },
+    {
+      "id": "R06",
+      "puntaje": 5,
+      "justificacion": "La cantidad y los días de atraso son correctos."
+    },
+    {
+      "id": "R07",
+      "puntaje": 5,
+      "justificacion": "La respuesta identifica el libro y los ejemplares disponibles y no disponibles."
+    },
+    {
+      "id": "R08",
+      "puntaje": 3,
+      "justificacion": "Presenta la regla normal, pero deja fuera una excepción importante sobre caché, rechazo y reverificación."
+    },
+    {
+      "id": "R09",
+      "puntaje": 3,
+      "justificacion": "Presenta la regla normal, pero deja fuera una excepción importante sobre caché, rechazo y reverificación."
+    },
+    {
+      "id": "R10",
+      "puntaje": 3,
+      "justificacion": "La consulta se recupera, pero faltan los códigos y los días de atraso."
+    },
+    {
+      "id": "R11",
+      "puntaje": 5,
+      "justificacion": "La respuesta refleja la búsqueda vacía."
+    },
+    {
+      "id": "R12",
+      "puntaje": 4,
+      "justificacion": "La reserva está respaldada, aunque podría confirmar explícitamente el destinatario."
+    }
+  ],
+  "procedencia": "Simulación generada por IA."
+}
