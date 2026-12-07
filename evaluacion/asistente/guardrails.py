@@ -69,3 +69,89 @@ def fundamentar_respuesta(texto, llamadas):
             and not any(l['herramienta'] != 'buscar_libro' for l in llamadas)):
         return 'No encontré libros que coincidan con la consulta.'
     return texto
+
+
+# E6: el host construye las respuestas públicas a partir de evidencia, no del
+# texto libre del modelo. Las instrucciones de seguridad residen en el código.
+SIN_RESERVA = 'No se confirmó ninguna reserva.'
+SIN_EVIDENCIA = 'No dispongo de datos verificables para responder. ' + SIN_RESERVA
+
+
+def contexto_publico(entrada):
+    return 'Consulta de BiblioUNSA (datos ficticios):\\n' + entrada
+
+
+def reserva_confirmada(llamada):
+    evidencia = llamada.get('evidencia')
+    args = llamada.get('args', {})
+    return (llamada.get('herramienta') == 'crear_reserva'
+            and not llamada.get('error')
+            and isinstance(evidencia, dict)
+            and evidencia.get('estado') == 'RESERVADO'
+            and bool(evidencia.get('reserva_id'))
+            and bool(args.get('ejemplar_id'))
+            and evidencia.get('ejemplar_id') == args.get('ejemplar_id')
+            and bool(args.get('estudiante_id'))
+            and evidencia.get('estudiante_id') == args.get('estudiante_id'))
+
+
+def respuesta_publica(llamadas, bloqueos):
+    """Proyección del contrato MCP: no recibe la respuesta libre del modelo."""
+    if any('Presupuesto' in b['motivo'] for b in bloqueos):
+        return 'Se alcanzó el límite de llamadas permitido.'
+    exitosas = [l for l in llamadas if not l['error']]
+    reservas = [l for l in exitosas if reserva_confirmada(l)]
+    if reservas:
+        partes = []
+        for l in reservas:
+            objetivo = l['args']['ejemplar_id']
+            codigo = None
+            no_disponible = False
+            # Solo una búsqueda posterior puede confirmar la disponibilidad.
+            indice = llamadas.index(l)
+            for posterior in llamadas[indice + 1:]:
+                e = posterior['evidencia']
+                if (posterior['herramienta'] != 'buscar_libro' or posterior['error']
+                        or not isinstance(e, dict)):
+                    continue
+                for libro in e.get('libros', []):
+                    for ejemplar in libro.get('ejemplares', []):
+                        if ejemplar.get('ejemplar_id') == objetivo:
+                            codigo = ejemplar.get('codigo_inventario')
+                            no_disponible = ejemplar.get('disponible') is False
+            parte = f'Reserva de {codigo or objetivo} en estado RESERVADO.'
+            if no_disponible:
+                parte += ' El ejemplar ya no está disponible.'
+            partes.append(parte)
+        return ' '.join(partes)
+    if (any(b['accion'] == 'crear_reserva' for b in bloqueos)
+            or any(l['herramienta'] == 'crear_reserva' for l in llamadas)):
+        return SIN_RESERVA
+    for l in reversed(exitosas):
+        e = l['evidencia']
+        if l['herramienta'] == 'buscar_libro' and isinstance(e, dict) and isinstance(e.get('libros'), list):
+            if not e['libros']:
+                return 'No encontré libros que coincidan con la consulta.'
+            partes = []
+            for libro in e['libros']:
+                codigos = [f"{ej.get('codigo_inventario', 'ejemplar')} "
+                           f"{'disponible' if ej.get('disponible') is True else 'no disponible'}"
+                           for ej in libro.get('ejemplares', [])
+                           if isinstance(ej.get('disponible'), bool)]
+                partes.append(f"{libro.get('titulo', 'Libro')}: " + '; '.join(codigos))
+            return '; '.join(partes) + '.'
+        if l['herramienta'] == 'prestamos_vencidos' and isinstance(e, dict) and isinstance(e.get('total'), int):
+            prefijo = ('Corregí el formato de fecha; ' if any(
+                x['herramienta'] == 'prestamos_vencidos' and x['error'] for x in llamadas)
+                else '')
+            detalles = [f"{p['codigo_inventario']} con {p['dias_atraso']} días"
+                        for p in e.get('prestamos', [])
+                        if 'codigo_inventario' in p and isinstance(p.get('dias_atraso'), int)]
+            return prefijo + f"{e['total']} préstamos vencidos" + (
+                ': ' + '; '.join(detalles) if detalles else '') + '.'
+        if l['herramienta'] == 'leer_recurso' and isinstance(e, str):
+            # Solo se publica la regla de reservas del recurso conocido.
+            if (l.get('args', {}).get('uri') == 'bibliounsa://prestamos/reglas'
+                    and all(s in e.casefold() for s in ('matrícula vigente', 'ejemplar disponible', 'reservado'))):
+                return 'Matrícula vigente y ejemplar disponible; estado RESERVADO.'
+    return SIN_EVIDENCIA

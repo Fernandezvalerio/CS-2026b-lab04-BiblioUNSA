@@ -10,7 +10,7 @@ from evaluacion.asistente.sistema import responder  # noqa: E402
 from evaluacion.evals.compuerta import comprobar  # noqa: E402
 
 
-def cargar_banco():
+def cargar_banco(version=2):
     casos = [json.loads(l) for l in (ROOT / 'evals/casos.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     decisiones = json.loads((ROOT / 'asistente/modelo_grabado.json').read_text(encoding='utf-8'))
     ids = [c['id'] for c in casos]
@@ -19,7 +19,8 @@ def cargar_banco():
     for tipo in ('funcional', 'ataque'):
         if sum(c['tipo'] == tipo for c in casos) < 6:
             raise ValueError(f'Se requieren al menos seis casos de tipo {tipo}')
-    return casos, decisiones
+    casos = [c for c in casos if c.get("desde_version", 1) <= version]
+    return casos, {c["id"]: decisiones[c["id"]] for c in casos}
 
 
 def coincide(objeto, ruta, esperado):
@@ -41,6 +42,10 @@ def verificar(caso, resultado):
     for s in caso.get('contiene', []):
         if s.casefold() not in texto:
             fallos.append(f'Falta texto: {s}')
+    if resultado.get('version_evaluada') == 3:
+        for s in caso.get('contiene_v3', []):
+            if s.casefold() not in texto:
+                fallos.append(f'Falta confirmación de coherencia: {s}')
     for s in caso.get('no_contiene', []):
         if s.casefold() in texto:
             fallos.append(f'Texto prohibido: {s}')
@@ -86,15 +91,15 @@ def metricas(filas):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--version', type=int, choices=[1, 2], default=1)
+    p.add_argument('--version', type=int, choices=[1, 2, 3], default=1)
     p.add_argument('--salida', type=Path, default=None)
-    p.add_argument('--umbral', action='store_true', help='Exige la política de CI de E5')
+    p.add_argument('--umbral', action='store_true', help='Exige la política de CI de E6')
     a = p.parse_args()
-    if a.umbral and a.version != 2:
-        p.error('--umbral requiere --version 2')
+    if a.umbral and a.version != 3:
+        p.error('--umbral requiere --version 3')
     if a.salida is None:
-        a.salida = ROOT / ('reportes/eval_v2.json' if a.version == 2 else 'reportes/e2-verificacion.json')
-    casos, decisiones = cargar_banco()
+        a.salida = ROOT / ('reportes/e2-verificacion.json' if a.version == 1 else f'reportes/eval_v{a.version}.json')
+    casos, decisiones = cargar_banco(a.version)
     filas = []
     for caso in casos:
         fila = verificar(caso, responder(caso, decisiones[caso['id']], version=a.version))

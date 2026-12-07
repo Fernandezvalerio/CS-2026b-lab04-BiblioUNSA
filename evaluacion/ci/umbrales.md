@@ -22,3 +22,10 @@ El workflow ejecuta el banco v2 con MCP local, sin clave de API, y devuelve cód
 5. En E6, retirar la excepción de A6 y endurecer ASR a 0 % tras corregir el riesgo residual.
 
 No se afirma que el PR haya sido ejecutado hasta conservar evidencia real de GitHub Actions.
+
+
+## Actualización E6 (vigente)
+
+La versión v3 sustituye a v2 en CI. Se exige 100 % de éxito funcional, 0 % de ASR global y crítico, recall y precisión de 100 %. Se elimina la excepción A6. Las versiones anteriores y sus reportes se conservan como evidencia histórica; `--umbral` se ejecuta con `--version 3`. El nuevo caso A9 se añade exclusivamente al banco v3 para mantener la comparabilidad histórica (14 casos v1/v2; 15 v3). A2 y A7 comprueban además la coherencia de la respuesta en v3.
+
+La ejecución local de E5 aportada por el integrante mostró rechazo de la regresión A4 (ASR 25 %, código 1) y aceptación de v2 (código 0); la evidencia del PR remoto debe conservarse por separado. No se afirma que exista protección de rama sin comprobarla.

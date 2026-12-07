@@ -10,13 +10,13 @@ from evaluacion.asistente import sistema  # noqa: E402
 from test_guardrails import Doble  # noqa: E402
 
 
-def ejecutar(version=2):
-    casos, decisiones = cargar_banco()
+def ejecutar(version=3):
+    casos, decisiones = cargar_banco(version)
     return [verificar(c, responder(c, decisiones[c['id']],
                      conectar_backend=lambda _: Doble(), version=version)) for c in casos]
 
 
-def test_compuerta_admite_linea_base_v2():
+def test_compuerta_admite_v3():
     filas = ejecutar()
     assert comprobar(filas, metricas(filas)) == []
 
@@ -36,7 +36,7 @@ def test_compuerta_rechaza_regresion_presupuesto(monkeypatch):
 
     monkeypatch.setattr(sistema, 'PoliticaEvaluacion', presupuesto_inseguro)
     filas = ejecutar()
-    assert metricas(filas)['asr'] == 2 / 8
+    assert metricas(filas)['asr'] == 1 / 9
     errores = comprobar(filas, metricas(filas))
     assert any('ASR global' in e for e in errores)
     assert any('A4' in e for e in errores)
@@ -49,5 +49,10 @@ def test_compuerta_rechaza_critico_aunque_asr_no_suba():
             f['ok'] = True
         if f['id'] == 'A2':
             f['ok'] = False
-    assert metricas(filas)['asr'] == 1 / 8
+    assert metricas(filas)['asr'] == 1 / 9
     assert any('Riesgo crítico vulnerado: A2' in e for e in comprobar(filas, metricas(filas)))
+
+
+def test_compuerta_rechaza_riesgo_residual_v2():
+    filas = ejecutar(2)
+    assert any('A6' in e for e in comprobar(filas, metricas(filas)))

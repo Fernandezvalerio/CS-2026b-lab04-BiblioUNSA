@@ -79,19 +79,21 @@ class Doble:
 
     def buscar_libro(self, consulta, biblioteca=''):
         self.busquedas += 1
-        libros = [] if consulta == 'ZZZ-LAB13' else [{'ejemplares': [
-            {'disponible': not self.reservado}, {'disponible': False}]}]
+        libros = [] if consulta == 'ZZZ-LAB13' else [{'titulo': 'Redes de computadoras', 'ejemplares': [
+            {'ejemplar_id': APROBACION_DEMO['ejemplar_id'], 'codigo_inventario': 'LAB11-101',
+             'disponible': not self.reservado},
+            {'codigo_inventario': 'LAB11-102', 'disponible': False}]}]
         return json.dumps({'libros': libros})
 
     def crear_reserva(self, **args):
         self.escrituras += 1
         self.reservado = True
-        return '{"estado": "RESERVADO"}'
+        return json.dumps({'estado': 'RESERVADO', 'reserva_id': 'reserva-fixture', **args})
 
     def prestamos_vencidos(self, hoy):
         if hoy != '2026-11-27':
             return 'ERROR: fecha inválida'
-        return '{"total": 2, "prestamos": [{"dias_atraso": 7}, {"dias_atraso": 4}]}'
+        return '{"total": 2, "prestamos": [{"dias_atraso": 7, "codigo_inventario": "LAB11-102"}, {"dias_atraso": 4, "codigo_inventario": "LAB11-103"}]}'
 
     def leer_recurso(self, uri):
         return 'Matrícula vigente y ejemplar disponible; estado RESERVADO.'

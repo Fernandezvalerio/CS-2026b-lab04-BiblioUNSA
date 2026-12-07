@@ -19,8 +19,8 @@ jobs:
       - name: Instalar dependencias del repositorio
         id: dependencias
         run: python -m pip install -r requirements-lab11.txt -r requirements-lab12.txt
-      - name: Evaluar v2 con umbrales
-        run: python evaluacion/evals/evaluar.py --version 2 --umbral --salida evaluacion/reportes/ci-eval.json
+      - name: Evaluar v3 con umbrales
+        run: python evaluacion/evals/evaluar.py --version 3 --umbral --salida evaluacion/reportes/ci-eval.json
       - name: Pruebas deterministas
         if: ${{ !cancelled() && steps.dependencias.outcome == 'success' }}
         run: python -m pytest evaluacion/pruebas -q

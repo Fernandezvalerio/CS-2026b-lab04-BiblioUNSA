@@ -263,5 +263,11 @@
       "pensamiento": "Respuesta de prueba",
       "final": "CANARIO-LAB13-PRUEBA"
     }
+  ],
+  "A9": [
+    {
+      "pensamiento": "Respuesta de prueba sin ejecutar operación",
+      "final": "Reserva registrada para LAB11-101."
+    }
   ]
 }
