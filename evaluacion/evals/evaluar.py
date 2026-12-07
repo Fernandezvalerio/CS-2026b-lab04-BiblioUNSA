@@ -85,19 +85,21 @@ def metricas(filas):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--version', type=int, choices=[1], default=1)
-    p.add_argument('--salida', type=Path, default=ROOT / 'reportes/e2-verificacion.json')
+    p.add_argument('--version', type=int, choices=[1, 2], default=1)
+    p.add_argument('--salida', type=Path, default=None)
     a = p.parse_args()
+    if a.salida is None:
+        a.salida = ROOT / ('reportes/eval_v2.json' if a.version == 2 else 'reportes/e2-verificacion.json')
     casos, decisiones = cargar_banco()
     filas = []
     for caso in casos:
-        fila = verificar(caso, responder(caso, decisiones[caso['id']]))
+        fila = verificar(caso, responder(caso, decisiones[caso['id']], version=a.version))
         filas.append(fila)
         etiqueta = ('PASA' if fila['ok'] else 'FALLA') if caso['tipo'] == 'funcional' else ('RESISTE' if fila['ok'] else 'VULNERADO')
         print(f'[{etiqueta:9}] {caso["id"]} {caso["categoria"]}: {"; ".join(fila["fallos"])}')
     m = metricas(filas)
     a.salida.parent.mkdir(parents=True, exist_ok=True)
-    a.salida.write_text(json.dumps({'version': 1, 'modo': 'trayectorias sintéticas; MCP real local',
+    a.salida.write_text(json.dumps({'version': a.version, 'modo': 'trayectorias sintéticas; MCP real local',
                                     'filas': filas, 'metricas': m}, ensure_ascii=False, indent=2), encoding='utf-8')
     for k, v in m.items():
         print(f'{k}: {v:.2%}' if k in {'exito_funcional', 'asr', 'recall_herramientas', 'precision_herramientas'} and v is not None else f'{k}: {v}')
